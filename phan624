@@ -1,0 +1,76 @@
+--[[
+📌 Password GUI + Tab Cuong VIP
+👑 Tác giả: letuancuong (Cuong VIP)
+--]]
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+-- GUI nhập mật khẩu
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "PasswordGui"
+screenGui.Parent = PlayerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 150)
+frame.Position = UDim2.new(0.5, -150, 0.5, -75)
+frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+frame.Parent = screenGui
+
+local textBox = Instance.new("TextBox")
+textBox.Size = UDim2.new(0, 200, 0, 40)
+textBox.Position = UDim2.new(0.5, -100, 0.3, 0)
+textBox.PlaceholderText = "Nhập mật khẩu..."
+textBox.ClearTextOnFocus = true
+textBox.Text = ""
+textBox.Parent = frame
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 100, 0, 40)
+button.Position = UDim2.new(0.5, -50, 0.65, 0)
+button.Text = "Xác nhận"
+button.Parent = frame
+
+local correctPassword = "cuong111"
+
+-- Hàm tạo tab Cuong VIP
+local function createCuongTab()
+    local mainGui = Instance.new("ScreenGui")
+    mainGui.Name = "CuongVIP_Tab"
+    mainGui.Parent = PlayerGui
+
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(0, 400, 0, 200)
+    mainFrame.Position = UDim2.new(0.5, -200, 0.5, -100)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    mainFrame.Parent = mainGui
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 40)
+    title.BackgroundTransparency = 1
+    title.Text = "🔥 Cuong VIP 🔥"
+    title.TextColor3 = Color3.fromRGB(0,255,0)
+    title.TextScaled = true
+    title.Font = Enum.Font.SourceSansBold
+    title.Parent = mainFrame
+
+    local info = Instance.new("TextLabel")
+    info.Size = UDim2.new(1, 0, 0, 30)
+    info.Position = UDim2.new(0,0,0.3,0)
+    info.BackgroundTransparency = 1
+    info.Text = "Xin chào, bạn đã mở tab VIP!"
+    info.TextColor3 = Color3.fromRGB(255,255,255)
+    info.TextScaled = true
+    info.Parent = mainFrame
+end
+
+button.MouseButton1Click:Connect(function()
+    if textBox.Text == correctPassword then
+        screenGui:Destroy() -- Xóa GUI nhập pass
+        createCuongTab()    -- Mở tab Cuong VIP
+    else  
+        textBox.Text = ""  
+        textBox.PlaceholderText = "Sai mật khẩu!"  
+    end
+end)
